@@ -10,10 +10,16 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 //
+// The grader mounts /output as a volume, so main.ts never removes the
+// output directory itself — only what is inside it. Deleting the
+// directory itself fails with EBUSY on a mount point (rmdir on a mount
+// point is refused) and the program would exit 1 before handing
+// anything in.
+//
 // The run is deterministic: the same repository always writes the same
 // bytes, so the grader's two runs agree.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -39,10 +45,23 @@ function copyTree(source, target) {
   cpSync(source, target, { recursive: true });
 }
 
+// Empty the output directory without removing the directory itself.
+//
+// The grader mounts /output as a volume: rmdir on a mount point fails
+// with EBUSY, so rmSync(outDir, { recursive: true }) throws there even
+// though it works on a plain directory. Removing only the entries
+// inside the directory is safe on a mount point and on a plain
+// directory alike, and it still guarantees no stale file leaks in.
+function clearOutputDir(dir: string): void {
+  mkdirSync(dir, { recursive: true });
+  for (const entry of readdirSync(dir)) {
+    rmSync(join(dir, entry), { recursive: true, force: true });
+  }
+}
+
 // Start from a clean output directory so a stale file from an earlier
 // run can never leak into the hand-in.
-rmSync(outDir, { recursive: true, force: true });
-mkdirSync(outDir, { recursive: true });
+clearOutputDir(outDir);
 
 copyTree(join(repoRoot, 'app'), join(outDir, 'app'));
 if (existsSync(join(repoRoot, 'screenshots'))) {
