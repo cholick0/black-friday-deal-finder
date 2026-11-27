@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bargain Beacon — Black Friday 2026 deal finder</title>
+<meta name="description" content="27 real Black Friday 2026 deals, each checked at its store on 27 Nov 2026, with sale price, usual price, discount and an honest is-it-really-a-deal verdict.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">BLACK FRIDAY &middot; 27&ndash;30 NOV 2026</p>
+    <h1>Bargain Beacon</h1>
+    <p class="tagline">Real deals, checked at the store — with an honest verdict on each one.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="list-view">
+    <div id="stats" class="stats" aria-live="polite"></div>
+
+    <div class="controls">
+      <label class="search-label" for="search">Search deals</label>
+      <input id="search" type="search" placeholder="Try “AirPods”, “TV”, “Nintendo”…" autocomplete="off">
+      <div id="categories" class="chips" role="group" aria-label="Filter by category"></div>
+      <div class="selects">
+        <label>Store
+          <select id="store-filter"></select>
+        </label>
+        <label>Discount
+          <select id="discount-filter"></select>
+        </label>
+        <label>Verdict
+          <select id="verdict-filter"></select>
+        </label>
+        <label>Sort by
+          <select id="sort"></select>
+        </label>
+      </div>
+    </div>
+
+    <p id="count-line" class="count-line"></p>
+    <p id="result-note" class="result-note"></p>
+    <div id="grid" class="grid"></div>
+
+    <section class="how">
+      <h2>How every deal was checked</h2>
+      <p>Each price on this page was read on Friday 27 November 2026 from the named store&rsquo;s own Black Friday sale or from a deals roundup that names the store and quotes its price. The sale price, the usual price and the discount always add up — the discount is computed from the two prices, and the store link opens the live listing so you can confirm it before you buy.</p>
+      <p>Every deal carries a verdict: <strong>NEW LOW</strong> is the lowest price ever tracked for that product, <strong>STRONG DEAL</strong> is a genuinely large cut, and <strong>ROUTINE SALE</strong> is a real discount, but a small one. Prices can change; the check time on each card says when we last saw it.</p>
+    </section>
+  </section>
+
+  <section id="detail-view" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Bargain Beacon — an independent Black Friday deal finder. Prices checked 27 Nov 2026; verify at the store before buying. Not affiliated with Amazon, Best Buy, Walmart or Target.</p>
+  </div>
+</footer>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
